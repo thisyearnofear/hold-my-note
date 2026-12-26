@@ -1,5 +1,7 @@
 # Hold My Note
 
+[Play the camera-free rehearsal](https://thisyearnofear.github.io/hold-my-note/) · The live camera requires the local setup below.
+
 *Who carried you through 2026?* In a choir, when one singer breathes, another
 carries the note — [staggered breathing](https://www.choirplace.com/blogs/78/2556/how-to-sing-a-drone-of-staggeri).
 This small standalone page turns that into a solo thank-you: pick a photo or
@@ -135,3 +137,14 @@ env -u SMARTSPECTRA_API_KEY node --test
 ```
 
 The offline suite uses injected camera events. To verify live mode, expand **signal detail**, compare the moving trace with each musical change, then step out and back in. Check that progress pauses, recovers on fresh stable movement and that **Stop** releases the camera. No simulated run counts as a live measurement.
+
+## Before committing
+
+Install [Gitleaks](https://github.com/gitleaks/gitleaks) 8.30+ (`brew install gitleaks` on macOS). From the repository root, enable the checked-in hook once per clone:
+
+```sh
+git config --local core.hooksPath .githooks
+git hook run pre-commit
+```
+
+The hook checks staged changes, blocks sensitive filenames and fails closed if the scanner is missing. It does not replace reviewing screenshots, binary files or the diff. For a redacted history scan, run `gitleaks git --config .gitleaks.toml --redact=100 --log-opts=--all`.

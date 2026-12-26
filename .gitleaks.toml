@@ -1,0 +1,10 @@
+title = "Default rules and project credentials"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "project-service-credential"
+description = "Literal API key or Sentry DSN assigned to a project variable"
+regex = '''(?i)\b(?:SMARTSPECTRA_API_KEY|SENTRY_DSN|OPENAI_API_KEY)["']?\s*[:=]\s*["']?([a-z0-9][a-z0-9._~:/+@?%=&-]{7,})'''
+secretGroup = 1

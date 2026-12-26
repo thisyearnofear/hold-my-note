@@ -8,3 +8,9 @@ recordings/
 *.webm
 *.key
 *.pem
+.sentryclirc
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+*.mobileprovision

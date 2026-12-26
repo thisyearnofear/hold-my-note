@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo 'Commit blocked: install Gitleaks 8.30+ and make it available on PATH.' >&2
+  exit 1
+fi
+
+# Block sensitive filenames even if they are empty or forcibly added.
+git diff --cached --name-only --diff-filter=ACMRT -z --no-renames -- | while IFS= read -r -d '' path; do
+  case "${path##*/}" in
+    .env|.env.*|*.pem|*.key|*.p12|*.pfx|id_rsa|id_ed25519|.sentryclirc|*.mobileprovision)
+      echo 'Commit blocked: staged credentials or private key file. Unstage it first.' >&2
+      exit 1 ;;
+  esac
+done
+
+exec gitleaks git --pre-commit --staged --config .gitleaks.toml --redact=100 --no-banner --no-color
