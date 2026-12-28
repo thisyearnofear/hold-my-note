@@ -43,11 +43,11 @@ test('breath: stale >1400 ms clears even on duplicate stamps',()=>{
  assert.equal(b.read(2500).hint,'Waiting for a fresh signal');
 });
 
-test('breath: invalid, unstable, lost then reacquire',()=>{
+test('breath: invalid data, lost then reacquire',()=>{
  const b=createBreath();b.ingest(ok,0);
  b.ingest(chest(0,1),0);b.ingest(chest(1,2),350);b.ingest(chest(2,3),700);b.ingest(chest(3,4),1050);
  assert.equal(b.read(1050).lead,'friend');
- b.ingest({type:'chest',value:4,stable:false,stamp:5},1100);
+ b.ingest({type:'chest',value:Number.NaN,stable:false,stamp:5},1100);
  assert.equal(b.read(1100).lead,null);
  b.ingest(chest(4,6),1150);b.ingest(chest(5,7),1500);b.ingest(chest(6,8),1850);b.ingest(chest(7,9),2200);
  assert.equal(b.read(2200).lead,'friend'); // reacquired direction

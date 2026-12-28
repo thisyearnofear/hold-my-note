@@ -11,7 +11,7 @@ export function createBreath() {
    if(e.type==='validation'){ok=e.ok===true;hint=e.hint||'Centre your face and chest';if(!ok)clear();}
    if(e.type==='chest'&&Number.isFinite(e.stamp)&&e.stamp>stamp){
      stamp=e.stamp;
-     if(!ok||!e.stable||!Number.isFinite(e.value)){clear();return read(now);}
+     if(!ok||!Number.isFinite(e.value)){clear();return read(now);}
      last=now;
      points.push({t:now,v:e.value});
      points=points.filter(p=>now-p.t<=6000).slice(-240);

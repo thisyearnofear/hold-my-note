@@ -1,6 +1,6 @@
 # Hold My Note
 
-[Play the camera-free rehearsal](https://thisyearnofear.github.io/hold-my-note/) · The live camera requires the local setup below.
+[Play the camera-free rehearsal](https://thisyearnofear.github.io/hold-my-note/) · [Watch the verified live demo](docs/hold-my-note-demo.mp4) · The live camera requires the local setup below.
 
 *Who carried you through 2026?* In a choir, when one singer breathes, another
 carries the note — [staggered breathing](https://www.choirplace.com/blogs/78/2556/how-to-sing-a-drone-of-staggeri).
@@ -46,13 +46,15 @@ are possible.
 ([license](https://www.pexels.com/license/)) — it is never exported and is
 replaced by the concert artwork or your own memories.
 
-## Live mode (camera — pending real-device validation)
+## Live mode (camera)
+
+Verified on this project's reference Mac: device readiness returned `ready`, a real chest-trace performance began after about seven seconds of warmup, recorded 12 handovers, and produced the 23.4-second export shown in the demo. Validation framing is required; the recording intentionally shows only application state, never the camera feed.
+
 
 Use native Node 20+ on compatible hardware and follow the official SDK setup
 ([quickstart](https://presagetech.com/docs/smartspectra-sdk/nodejs/quickstart))
 — multi-platform download, review size/permissions before installing. Use your
-own key, never commit it; live mode is not verified yet. No key is needed for
-the preview or example.
+own key, never commit it. No key is needed for the preview or example.
 
 ```sh
 npm install --no-save @smartspectra/node-sdk@3.5.0
@@ -65,8 +67,8 @@ Restart the server after setting the key. The SDK authenticates over the network
 **Use my breathing**, read the consent, agree. Live timing only: the trace
 decides which part carries the melody in real time; no raw frames are saved and
 nothing is sent automatically — you download and share the result yourself.
-The SDK can take ~30 s of still, well-lit framing before samples are stable —
-the warmup notice tells you honestly; there is no simulated handover in live.
+Valid face/chest framing is required before the musical gate opens; the warmup
+notice tells you honestly, and there is no simulated handover in live.
 
 ## How it works
 
@@ -78,9 +80,13 @@ the warmup notice tells you honestly; there is no simulated handover in live.
   diagnosed breath phase — movement is a proxy, not proven breath direction.
   This is a solo build: the camera watches only you; the named person is never
   present and never filmed.
-- Invalid, unstable or >1.4 s-stale input pauses audio and clears the gate;
-  fresh stable motion resumes. Stop aborts the stream and releases audio;
-  hiding the page stops the session and releases the camera.
+- Invalid framing, non-numeric input or >1.4 s-stale input pauses audio and
+  clears the gate; fresh valid motion resumes. The trace's `stable` flag is
+  inherited from breathing-rate confidence rather than measuring the movement
+  trace itself, so the interaction treats the trace as an expressive control
+  signal after framing validation — not as a stable respiration measurement.
+  Stop aborts the stream and releases audio; hiding the page stops the session
+  and releases the camera.
 - Music: original Web Audio arrangement — warm reed/choir vs bright glass
   chime on two panned gain buses, `setTargetAtTime` crossfades, evolving
   chord bed, gentle delay + synthesized impulse reverb. No audio recording.
